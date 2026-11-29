@@ -1,4 +1,12 @@
 import { createLazyRoute, Link } from '@tanstack/react-router';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@undp/design-system-react/Breadcrumb';
 import { Button } from '@undp/design-system-react/Button';
 import {
   Card,
@@ -11,25 +19,40 @@ import {
 import { Grid, GridItem } from '@undp/design-system-react/Grid';
 import { Spacer } from '@undp/design-system-react/Spacer';
 import { H1 } from '@undp/design-system-react/Typography';
-import { useTranslation } from 'react-i18next';
+import { Section } from '@/components/Section';
 
 export function ProjectsListing() {
-  const { t } = useTranslation();
-  const projectCards = t('projectCards', { returnObjects: true }) as {
-    title: string;
-    id: string;
-    text: string;
-    image: string;
-    url: string;
-  }[];
+  const projectCards = [
+    {
+      title: 'UNDP Defenders Project',
+      id: 'defenders',
+      text: "Supporting Women's Leadership for a Just, Healthy Planet",
+      image: '/imgs/defenders_header_img.webp',
+      url: '/projects/defenders',
+    },
+  ];
   return (
-    <div className='mx-auto my-8 w-full max-w-[1920px] px-4'>
-      <H1 size='sm'>{t('projects')}</H1>
-      <Spacer size='2xl' />
-      <Grid noOfCol={{ base: 1, sm: 2, md: 3, lg: 4 }}>
+    <Section className='py-16'>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href='/'>Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Project</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <Spacer size='4xl' />
+      <H1 size='sm' marginBottom='none'>
+        Projects
+      </H1>
+      <Spacer size='5xl' />
+      <Grid noOfCol={{ base: 1, sm: 2 }}>
         {projectCards.map((card) => (
           <GridItem key={card.title}>
-            <Link to='/{-$locale}/projects/$projectId' params={{ projectId: card.id }}>
+            <Link to='/projects/$projectId' params={{ projectId: card.id }}>
               <Card
                 className='h-full'
                 backgroundColor='background'
@@ -44,7 +67,7 @@ export function ProjectsListing() {
                 <CardFooter>
                   <Button padding='none' variant='link'>
                     <a href={card.url} target='_blank' rel='noopener'>
-                      {t('readMore')}
+                      Read more
                     </a>
                   </Button>
                 </CardFooter>
@@ -53,7 +76,7 @@ export function ProjectsListing() {
           </GridItem>
         ))}
       </Grid>
-    </div>
+    </Section>
   );
 }
 

@@ -26,8 +26,8 @@ const rootRoute = createRootRoute({
       <HeadContent />
       <div className='flex min-h-screen flex-col gap-0'>
         <HeaderEl />
-        <main className='flex grow flex-col justify-center'>
-          <div className='flex flex-col justify-center'>
+        <main className='flex grow flex-col'>
+          <div className='flex flex-col'>
             <Outlet />
           </div>
         </main>

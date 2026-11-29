@@ -18,7 +18,7 @@ export default function HeaderEl() {
     <Header>
       <HeaderLogoUnit hyperlink='/' siteName='eMonitor +' />
       <HeaderMainNavUnit>
-        <HeaderMenuUnit>
+        <HeaderMenuUnit align='end'>
           <HeaderMenuLink href='/'>Home</HeaderMenuLink>
           <HeaderMenuDropdown
             label='Projects'

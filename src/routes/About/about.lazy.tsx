@@ -1,13 +1,35 @@
 import { createLazyRoute } from '@tanstack/react-router';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@undp/design-system-react/Breadcrumb';
 import { Spacer } from '@undp/design-system-react/Spacer';
 import { H1, P } from '@undp/design-system-react/Typography';
 import { Section } from '@/components/Section';
 
 export function About() {
   return (
-    <Section>
-      <H1 size='sm'>About</H1>
-      <Spacer size='2xl' />
+    <Section className='py-16'>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href='/'>Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>About</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <Spacer size='4xl' />
+      <H1 size='sm' marginBottom='none'>
+        About
+      </H1>
+      <Spacer size='3xl' />
       <P>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla ultricies mauris vitae enim
         mollis, ac vulputate dui pretium. Fusce laoreet sapien magna, vitae dignissim ante

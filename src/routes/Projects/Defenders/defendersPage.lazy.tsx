@@ -24,7 +24,11 @@ import { Grid, GridItem } from '@undp/design-system-react/Grid';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@undp/design-system-react/HoverCard';
 import { LazyMount } from '@undp/design-system-react/LazyMount';
 import { Modal } from '@undp/design-system-react/Modal';
-import { PageHeader, PageHeaderContent } from '@undp/design-system-react/PageHeader';
+import {
+  PageHeader,
+  PageHeaderContent,
+  PageHeaderHead,
+} from '@undp/design-system-react/PageHeader';
 import { PageSection } from '@undp/design-system-react/PageSection';
 import { SegmentedControl } from '@undp/design-system-react/SegmentedControl';
 import { Separator } from '@undp/design-system-react/Separator';
@@ -36,6 +40,7 @@ import { A, H1, H2, H3, H4, H5, H6, P } from '@undp/design-system-react/Typograp
 import { VizCarousel } from '@undp/design-system-react/VizCarousel';
 import { lazy, Suspense, useState } from 'react';
 import MetricHighlights from '@/components/MetricHighlights';
+import ResourceCardEl from '@/components/ResourceCardEl';
 import { Section } from '@/components/Section';
 import { DEFENDER_COUNTRIES, DEFENDER_RESOURCES } from '@/constants';
 import type { DefenderCountriesDataRow } from '@/types';
@@ -122,7 +127,7 @@ export function ProjectsPage() {
         contentMode='light'
         variant='secondary'
       >
-        <PageHeaderContent>
+        <PageHeaderHead>
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -138,6 +143,8 @@ export function ProjectsPage() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+        </PageHeaderHead>
+        <PageHeaderContent>
           <H5>eMonitor+</H5>
           <H1 size='sm'>Women’s leadership for a just, healthy planet</H1>
           <H5>
@@ -701,19 +708,7 @@ export function ProjectsPage() {
             (el) => !resourceCardCountryFilter || el.title === resourceCardCountryFilter?.value,
           ).map((card) => (
             <GridItem key={`${card.title}_${card.text}`}>
-              <a href={card.url} target='_blank' rel='noopener'>
-                <div className='group flex h-full min-h-60 flex-col bg-surface p-6 hover:bg-surface-hover'>
-                  <H6 marginBottom='none'>{card.title}</H6>
-                  <Spacer size='xl' />
-                  <P size='lg' marginBottom='none' className='line-clamp-3 grow'>
-                    {card.text}
-                  </P>
-                  <Spacer size='xl' />
-                  <Button variant='link' padding='none' endIcon='arrow' className='w-fit'>
-                    Read more
-                  </Button>
-                </div>
-              </a>
+              <ResourceCardEl url={card.url} title={card.title} text={card.text} />
             </GridItem>
           ))}
         </Grid>
