@@ -69,7 +69,7 @@ export function Dashboard({ countryList }: { countryList: { value: string; label
           <strong>Human vetting performed by:</strong>
         </P>
         <P size='base'>
-          <A target='_blank' href='#' className='font-bold'>
+          <A target='_blank' href='/Methodology.pdf' className='font-bold'>
             About the methodology
           </A>
         </P>
