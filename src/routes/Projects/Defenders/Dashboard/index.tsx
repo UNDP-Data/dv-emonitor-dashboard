@@ -155,7 +155,7 @@ export function Dashboard({ countryList }: { countryList: { value: string; label
               </div>
               <div className='w-full'>
                 <P size='sm' marginBottom='3xs'>
-                  Affiliation of the target
+                  Affiliation of the targeted person
                 </P>
                 <DropdownSelect
                   options={AFFILIATION.map((d) => ({ value: d, label: d }))}

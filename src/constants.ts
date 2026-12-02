@@ -94,6 +94,11 @@ export const DEFENDER_RESOURCES = [
     url: 'https://www.undp.org/stories/women-human-rights-defenders-powering-climate-justice',
   },
   {
+    title: 'Global',
+    text: 'TFGBV and Democratic Governance',
+    url: 'https://www.undp.org/publications/technology-facilitated-gender-based-violence-tfgbv-and-democratic-governance-agenda-action',
+  },
+  {
     title: 'Philippines',
     text: "Policy Brief and Recommendations: Strengthening Women's Civil Society and WEHRDs' Political Participation and Influence for a Just, Green Future",
     url: 'https://www.observatory.ph/2026/01/20/klima-center-launches-strengthening-womens-civil-society-and-women-environmental-human-rights-defenders-political-participation-and-influence-for-a-just-green-future-philippines-with-undp-ph/',
@@ -147,10 +152,5 @@ export const DEFENDER_RESOURCES = [
     title: 'Iraq',
     text: 'From Analysis to Impact: Turning Environmental Challenges into Action',
     url: 'https://www.undp.org/iraq/blog/analysis-impact-turning-environmental-challenges-action',
-  },
-  {
-    title: 'Iraq',
-    text: 'TFGBV and Democratic Governance',
-    url: 'https://www.undp.org/publications/technology-facilitated-gender-based-violence-tfgbv-and-democratic-governance-agenda-action',
   },
 ];
