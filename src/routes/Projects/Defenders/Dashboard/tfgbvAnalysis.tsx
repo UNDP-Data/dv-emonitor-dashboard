@@ -150,7 +150,7 @@ export function TFGBVAnalysisDashboard() {
                 <H5 weight='bold' marginBottom='xs'>
                   {numberFormattingFunction(filteredData.length)}
                 </H5>
-                <StatCardDescription className='mb-0!'>Collected posts/tweets</StatCardDescription>
+                <StatCardDescription className='mb-0!'>TFGBV posts collected</StatCardDescription>
               </div>
               <Spacer size='xl' />
               <div className='flex grow flex-col justify-center bg-background p-6'>
@@ -164,7 +164,7 @@ export function TFGBVAnalysisDashboard() {
                   </P>
                 )}
                 <StatCardDescription className='mb-0!'>
-                  Posts contain hate speech
+                  TFGBV Posts contain hate speech
                 </StatCardDescription>
               </div>
             </div>
@@ -186,7 +186,7 @@ export function TFGBVAnalysisDashboard() {
                   data: { date: el },
                 }))}
                 backgroundColor='var(--background)'
-                graphTitle='Data collected over time'
+                graphTitle='TFGBV posts collected over time'
                 showValues={false}
                 showDots={false}
                 animate={false}
@@ -209,7 +209,7 @@ export function TFGBVAnalysisDashboard() {
                         marginBottom='none'
                         className='flex items-center justify-between gap-4'
                       >
-                        No. of posts
+                        No. of TFGBV posts
                         <span>
                           {d.y[0] !== null ? `${numberFormattingFunction(d.y[0])}` : 'N/A'}
                         </span>
@@ -253,7 +253,7 @@ export function TFGBVAnalysisDashboard() {
                   };
                 })}
                 backgroundColor='var(--background)'
-                graphTitle='Gender of the target of hate speech'
+                graphTitle='TFGBV posts by target gender'
                 animate={false}
                 strokeWidth={50}
                 colors={['#E2BC3B', '#776992', '#F4EEE7', '#FAFAFA']}
@@ -273,7 +273,7 @@ export function TFGBVAnalysisDashboard() {
                         marginBottom='none'
                         className='flex items-center justify-between gap-4'
                       >
-                        No. of posts
+                        No. of TFGBV posts
                         <span>
                           {d.size !== null ? `${numberFormattingFunction(d.size)}` : 'N/A'}
                         </span>
@@ -288,7 +288,7 @@ export function TFGBVAnalysisDashboard() {
             {selectedCountry.value === 'IRQ' && analysisType === 'ai' ? (
               <div className='h-auto bg-background p-4 md:h-120'>
                 <P size='xl' marginBottom='xl'>
-                  Target Affiliation
+                  TFGBV posts by target affiliations
                 </P>
                 <div className='flex h-full w-full items-center justify-center'>
                   <P
@@ -310,7 +310,7 @@ export function TFGBVAnalysisDashboard() {
                     };
                   })}
                   backgroundColor='var(--background)'
-                  graphTitle='Target Affiliation'
+                  graphTitle='TFGBV posts by target affiliations'
                   styles={{
                     tooltip: {
                       padding: 0,
@@ -327,7 +327,7 @@ export function TFGBVAnalysisDashboard() {
                           marginBottom='none'
                           className='flex items-center justify-between gap-4'
                         >
-                          No. of posts
+                          No. of TFGBV posts
                           <span>
                             {d.size !== null ? `${numberFormattingFunction(d.size)}` : 'N/A'}
                           </span>
@@ -345,7 +345,9 @@ export function TFGBVAnalysisDashboard() {
                 <H5 weight='bold' marginBottom='xs'>
                   {numberFormattingFunction(filteredData.filter((d) => d.is_target_wehrd).length)}
                 </H5>
-                <StatCardDescription className='mb-0!'>Unique WEHRD targets</StatCardDescription>
+                <StatCardDescription className='mb-0!'>
+                  TFGBV posts targeting WEHRD
+                </StatCardDescription>
               </div>
               <Spacer size='xl' />
               <div className='flex grow flex-col justify-center bg-background p-6'>
@@ -355,7 +357,7 @@ export function TFGBVAnalysisDashboard() {
                   )}
                 </H5>
                 <StatCardDescription className='mb-0!'>
-                  posts targeting indigenous women
+                  TFGBV posts targeting indigenous women
                 </StatCardDescription>
               </div>
             </div>
@@ -384,7 +386,7 @@ export function TFGBVAnalysisDashboard() {
                   };
                 })}
                 backgroundColor='var(--background)'
-                graphTitle='Incitement tactics'
+                graphTitle='TFGBV posts by incitement tactics'
                 animate={false}
                 orientation='horizontal'
                 showTicks={false}
@@ -400,7 +402,7 @@ export function TFGBVAnalysisDashboard() {
           <GridItem noOfColSpan={1}>
             <div className='h-auto bg-background p-4 md:h-120'>
               <div className='undp-scrollbar flex h-full flex-col'>
-                <P size='lg'>Core events driving attacks</P>
+                <P size='lg'>Core events driving attacks in TFGBV posts</P>
                 <div className='flex h-full flex-wrap items-center gap-x-4 gap-y-0'>
                   {analysisType === 'ai' ? (
                     <div className='flex h-full w-full items-center justify-center p-6 text-base text-content-tertiary'>
@@ -464,7 +466,7 @@ export function TFGBVAnalysisDashboard() {
               <div className='undp-scrollbar flex h-full flex-col'>
                 <div className='mb-4 flex items-center justify-between gap-2 pr-2'>
                   <P size='xl' marginBottom='none'>
-                    Harmful keywords/phrases
+                    Harmful keywords/phrases in TFGBV posts
                   </P>
                   <SegmentedControl
                     options={[
@@ -536,7 +538,7 @@ export function TFGBVAnalysisDashboard() {
                   };
                 })}
                 backgroundColor='var(--background)'
-                graphTitle='Intensity of hate speech'
+                graphTitle='TFGBV posts by hate speech intensity'
                 animate={false}
                 orientation='vertical'
                 showTicks={false}

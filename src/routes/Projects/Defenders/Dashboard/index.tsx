@@ -6,6 +6,7 @@ import { Spacer } from '@undp/design-system-react/Spacer';
 import { Switch } from '@undp/design-system-react/Switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@undp/design-system-react/Tabs';
 import { A, H3, H5, H6, P } from '@undp/design-system-react/Typography';
+import { useState } from 'react';
 import { AFFILIATION } from '@/constants';
 import { GeneralAnalysisDashboard } from './generalAnalysis';
 import {
@@ -37,6 +38,7 @@ export function Dashboard({ countryList }: { countryList: { value: string; label
     setFromDate,
     setToDate,
   } = useFilterActions();
+  const [tab, setTab] = useState('general analysis');
   return (
     <>
       <H5>Data Explorer</H5>
@@ -142,11 +144,12 @@ export function Dashboard({ countryList }: { countryList: { value: string; label
               </div>
               <div className='flex w-full items-center justify-between'>
                 <P size='sm' marginBottom='3xs'>
-                  TFGBV related
+                  TFGBV related (only applicable for general analysis)
                 </P>
                 <Switch
                   size='small'
                   checked={isTFGBV}
+                  disabled={tab === 'tfgbv analysis'}
                   onCheckedChange={(checked) => setIsTFGBV(checked)}
                 />
               </div>
@@ -178,15 +181,23 @@ export function Dashboard({ countryList }: { countryList: { value: string; label
             sm: 1,
           }}
         >
-          <Tabs color='primary' defaultValue='tab 1' className='pl-0!'>
+          <Tabs
+            color='primary'
+            defaultValue='general analysis'
+            value={tab}
+            className='pl-0!'
+            onValueChange={(d) => {
+              setTab(d);
+            }}
+          >
             <TabsList className='pl-0!'>
-              <TabsTrigger value='tab 1'>General analysis</TabsTrigger>
-              <TabsTrigger value='tab 2'>TFGBV analysis</TabsTrigger>
+              <TabsTrigger value='general analysis'>General analysis</TabsTrigger>
+              <TabsTrigger value='tfgbv analysis'>TFGBV analysis</TabsTrigger>
             </TabsList>
-            <TabsContent value='tab 1'>
+            <TabsContent value='general analysis'>
               <GeneralAnalysisDashboard />
             </TabsContent>
-            <TabsContent value='tab 2'>
+            <TabsContent value='tfgbv analysis'>
               <TFGBVAnalysisDashboard />
             </TabsContent>
           </Tabs>

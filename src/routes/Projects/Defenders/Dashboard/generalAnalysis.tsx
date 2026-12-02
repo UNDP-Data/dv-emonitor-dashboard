@@ -73,7 +73,7 @@ export function GeneralAnalysisDashboard() {
                 <H5 weight='bold' marginBottom='xs'>
                   {numberFormattingFunction(filteredData.length)}
                 </H5>
-                <StatCardDescription className='mb-0!'>Collected posts/tweets</StatCardDescription>
+                <StatCardDescription className='mb-0!'>Posts collected</StatCardDescription>
               </div>
               <Spacer size='xl' />
               <div className='flex grow flex-col justify-center bg-background p-6'>
@@ -109,7 +109,7 @@ export function GeneralAnalysisDashboard() {
                   data: { date: el },
                 }))}
                 backgroundColor='var(--background)'
-                graphTitle='Data collected over time'
+                graphTitle='Posts collected over time'
                 showValues={false}
                 showDots={false}
                 animate={false}
@@ -333,7 +333,7 @@ export function GeneralAnalysisDashboard() {
                   },
                 ]}
                 backgroundColor='var(--background)'
-                graphTitle='Overall sentiment'
+                graphTitle='Posts by sentiment'
                 animate={false}
                 strokeWidth={50}
                 colors={['#776992', '#E2BC3B', '#F4EEE7', '#FAFAFA']}
