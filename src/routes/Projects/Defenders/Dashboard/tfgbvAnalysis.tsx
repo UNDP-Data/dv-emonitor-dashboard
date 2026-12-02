@@ -140,7 +140,7 @@ export function TFGBVAnalysisDashboard() {
             base: 1,
             md: 2,
             lg: 3,
-            '2xl': 4,
+            '2xl': 3,
             sm: 1,
           }}
         >
@@ -174,7 +174,7 @@ export function TFGBVAnalysisDashboard() {
               base: 1,
               md: 1,
               lg: 2,
-              '2xl': 3,
+              '2xl': 2,
               sm: 1,
             }}
           >
