@@ -9,6 +9,7 @@ import {
 } from '@undp/design-system-react/Breadcrumb';
 import { Spacer } from '@undp/design-system-react/Spacer';
 import { H1, P } from '@undp/design-system-react/Typography';
+import { ProjectCards } from '@/components/ProjectCards';
 import { Section } from '@/components/Section';
 
 export function About() {
@@ -31,51 +32,29 @@ export function About() {
       </H1>
       <Spacer size='3xl' />
       <P>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla ultricies mauris vitae enim
-        mollis, ac vulputate dui pretium. Fusce laoreet sapien magna, vitae dignissim ante
-        pellentesque non. Nam enim dui, hendrerit ut sem quis, facilisis euismod massa. Donec sit
-        amet mauris eget eros ullamcorper eleifend ac nec augue. Fusce sapien elit, tincidunt sit
-        amet leo vitae, maximus interdum felis. Vivamus et tempor erat, eget lacinia ante. Etiam vel
-        pulvinar arcu. Mauris porta pretium nibh. Integer sollicitudin sapien ligula, quis blandit
-        lectus maximus id. Pellentesque congue euismod lacinia. Nunc tempor massa non justo
-        interdum, et blandit magna pharetra. Phasellus pharetra ligula varius justo ultrices
-        accumsan. Sed laoreet, neque ullamcorper dignissim bibendum, lorem mi egestas enim, ut
-        accumsan enim purus sed tellus. Nunc ornare velit sodales augue aliquam venenatis.
+        eMonitor+ is a UNDP built digital research and monitoring tool designed to strengthen
+        understanding of online discourse related to elections and democratic governance. Leveraging
+        artificial intelligence, structured data annotation, and global partnerships with digital
+        platforms, the tool enables electoral authorities, researchers, and civil society to analyze
+        trends in electoral disinformation, hate speech, and gender-based violence online.
         <br />
         <br />
-        Vivamus pellentesque, elit a pulvinar fringilla, lacus leo pellentesque nunc, sed tempor
-        ante eros vel justo. Maecenas sodales euismod elit, quis elementum metus faucibus non. Fusce
-        blandit maximus odio at dictum. Morbi tempor vel magna vel elementum. Sed sed velit
-        scelerisque, pellentesque leo eu, egestas lectus. Vestibulum fermentum dolor vitae egestas
-        consequat. Quisque a mauris convallis, lobortis nisl non, interdum odio. Quisque pulvinar
-        imperdiet molestie. Pellentesque ac sem pulvinar ex ultrices rutrum ut sodales diam. Vivamus
-        vel cursus lorem. Donec et lectus ipsum. Praesent diam velit, dapibus at placerat
-        scelerisque, scelerisque ac augue. Nulla suscipit ut lacus condimentum porttitor.
+        In 2026, eMonitor+ experienced its fastest expansion since inception, expanding to more than
+        35 countries worldwide and consolidating its role as a scalable global public good. This
+        growth reflects increasing demand from electoral management bodies and partners for shared
+        analytical infrastructure capable of responding to complex digital risks.
         <br />
         <br />
-        Pellentesque quis leo facilisis, pretium ipsum nec, rutrum orci. Fusce lectus diam, porta ac
-        urna id, aliquet lacinia erat. Duis vehicula sodales quam, eget vulputate enim pharetra in.
-        Nullam lobortis tincidunt mi, eu maximus nisi iaculis sed. Aenean et nunc sagittis, molestie
-        enim quis, pellentesque magna. Morbi feugiat, metus at rutrum auctor, nulla ligula blandit
-        est, vitae finibus eros diam a turpis.
-        <br />
-        <br />
-        Vivamus pellentesque, elit a pulvinar fringilla, lacus leo pellentesque nunc, sed tempor
-        ante eros vel justo. Maecenas sodales euismod elit, quis elementum metus faucibus non. Fusce
-        blandit maximus odio at dictum. Morbi tempor vel magna vel elementum. Sed sed velit
-        scelerisque, pellentesque leo eu, egestas lectus. Vestibulum fermentum dolor vitae egestas
-        consequat. Quisque a mauris convallis, lobortis nisl non, interdum odio. Quisque pulvinar
-        imperdiet molestie. Pellentesque ac sem pulvinar ex ultrices rutrum ut sodales diam. Vivamus
-        vel cursus lorem. Donec et lectus ipsum. Praesent diam velit, dapibus at placerat
-        scelerisque, scelerisque ac augue. Nulla suscipit ut lacus condimentum porttitor.
-        <br />
-        <br />
-        Pellentesque quis leo facilisis, pretium ipsum nec, rutrum orci. Fusce lectus diam, porta ac
-        urna id, aliquet lacinia erat. Duis vehicula sodales quam, eget vulputate enim pharetra in.
-        Nullam lobortis tincidunt mi, eu maximus nisi iaculis sed. Aenean et nunc sagittis, molestie
-        enim quis, pellentesque magna. Morbi feugiat, metus at rutrum auctor, nulla ligula blandit
-        est, vitae finibus eros diam a turpis.
+        The tool’s basic functions are adaptable to diverse political, linguistic, and technological
+        contexts, which establishes it as a flexible public good at the service of diverse
+        stakeholders at national, regional, and global levels. Because of this, the tool has been
+        implemented across a wide range of context, including mapping risks to electoral integrity;
+        indetifying and strengthening responses to TFGBV; protectiong women environmental human
+        rights defenders; and supporting public and UN institutions perform agile context analysis
+        for decision-making.
       </P>
+      <Spacer size='3xl' />
+      <ProjectCards />
     </Section>
   );
 }

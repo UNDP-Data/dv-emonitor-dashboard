@@ -1,0 +1,11 @@
+country,file,total_rows,is_tfgbv,is_target_wehrd,is_hate_speech,target_affiliation_0,target_affiliation_1,target_affiliation_2,target_affiliation_3,target_affiliation_4,target_affiliation_5,target_affiliation_6,target_affiliation_blank
+IDN,data-ai.csv,78012,36960,8876,30897,,,,,,,,
+IDN,data-human.csv,372,57,12,N/A,0,0,1,0,0,12,48,311
+IRQ,data-ai.csv,53512,28309,1413,20565,,,,,,,,
+IRQ,data-human.csv,1739,1706,73,N/A,383,28,374,89,120,35,645,65
+KEN,data-ai.csv,46489,8613,2984,7226,,,,,,,,
+KEN,data-human.csv,1274,893,113,N/A,53,8,316,5,24,119,308,441
+PHL,data-ai.csv,55217,17998,1966,13584,,,,,,,,
+PHL,data-human.csv,656,314,206,N/A,0,0,210,11,11,4,61,359
+UGA,data-ai.csv,22356,4013,1565,3537,,,,,,,,
+UGA,data-human.csv,486,398,37,N/A,27,2,111,6,13,5,208,114

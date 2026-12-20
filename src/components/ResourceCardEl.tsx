@@ -8,14 +8,18 @@ export default function ResourceCardEl({
   text,
 }: {
   url: string;
-  title: string;
+  title?: string;
   text: string;
 }) {
   return (
     <a href={url} target='_blank' rel='noopener'>
       <div className='group flex h-full min-h-60 flex-col bg-surface p-6 hover:bg-surface-hover'>
-        <H6 marginBottom='none'>{title}</H6>
-        <Spacer size='xl' />
+        {title && (
+          <>
+            <H6 marginBottom='none'>{title}</H6>
+            <Spacer size='xl' />
+          </>
+        )}
         <P size='lg' marginBottom='none' className='line-clamp-3 grow'>
           {text}
         </P>

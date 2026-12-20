@@ -154,3 +154,34 @@ export const DEFENDER_RESOURCES = [
     url: 'https://www.undp.org/iraq/blog/analysis-impact-turning-environmental-challenges-action',
   },
 ];
+
+export const PROJECT_CARDS = [
+  {
+    title: 'eMonitor+ and elections',
+    id: 'elections',
+    text: 'Mapping risks to electoral integrity, such as coordinated inorganic activity, violence, and polarization.',
+    image: '/imgs/projects-01.webp',
+    url: false,
+  },
+  {
+    title: 'UNDP Defenders Project',
+    id: 'defenders',
+    text: "Supporting Women's Leadership for a Just, Healthy Planet",
+    image: '/imgs/projects-01.webp',
+    url: true,
+  },
+  {
+    title: 'eMonitor+ for stronger TFGBV responses',
+    id: 'tfgbv',
+    text: 'Identifying and addressing political and non-political violence for a more agile and coordinated response',
+    image: '/imgs/projects-01.webp',
+    url: false,
+  },
+  {
+    title: 'eMonitor+ and context analysis',
+    id: 'contextAnalysis',
+    text: 'Promoting evidence-based decision-making at the top level, with data from digital and analogical sources.',
+    image: '/imgs/projects-01.webp',
+    url: false,
+  },
+];
