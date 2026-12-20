@@ -148,8 +148,8 @@ export function ProjectsPage() {
           <H5>eMonitor+</H5>
           <H1 size='sm'>Women’s leadership for a just, healthy planet</H1>
           <H5>
-            Supporting influence & safety of Women Environment Human Rights Defender and Civil
-            Society Organisations
+            Supporting the safety & influence of Women Environmental Human Rights Defenders and
+            climate advocates
           </H5>
           <a href='#explore-data'>
             <Button endIcon='none'>Explore the data</Button>
@@ -166,8 +166,20 @@ export function ProjectsPage() {
               Technology-facilitated gender-based violence (TFGBV) is a governance and human rights
               issue requiring coordinated national and global responses. Across the five project
               countries — Indonesia, Iraq, Kenya, the Philippines and Uganda — UNDP’s eMonitor+
-              reveals that TFGBV is systemic, targeted and increasing. This page shows how UNDP
+              reveals that TFGBV is systemic, targeted andprevalent . This page shows how UNDP
               transforms data into evidence for protection, accountability and policy reform.
+              <br />
+              <br />
+              Women’s leadership is integral to effective environmental governance and
+              healthy-planet goals. But gender-based discrimination and violence – both online and
+              off – constrain women’s rights, agency and influence. In five countries – Indonesia,
+              Iraq, Kenya, the Philippines and Uganda – UNDP’s eMonitor+ tracked
+              technology-facilitated gender-based violence (TFGBV) targeting women defenders and CSO
+              leaders, revealing systematic use of TFGBV to shame and silence them.
+              <br />
+              <br />
+              With data and trends unique to each country, this page shows concrete evidence now
+              informing coordinated protection, policy reform and accountability measures.
             </H5>
           </GridItem>
         </Grid>
@@ -218,12 +230,16 @@ export function ProjectsPage() {
       <Section id='stats'>
         <H5>Overview</H5>
         <H3 className='content-block'>
-          TFGBV is widespread and viral — and women environment defenders are widely targeted
+          TFGBV is widespread and viral — and women environmental defenders are widely targeted
         </H3>
         <P className='content-block'>
-          TFGBV generates high levels of engagement and mobilises large numbers of unique users.
-          Combining AI-assisted detection with human vetting, UNDP built an evidence base that
-          country teams now use for advocacy.
+          Data show clear trends – including that TFGBV generates high levels of engagement and
+          mobilises large numbers of unique users. [X]
+        </P>
+        <P className='content-block'>
+          Combining AI-assisted detection with human vetting, unique country data provides an
+          evidence base that country teams, CSO and government partners now use for advocacy and
+          action.
         </P>
         <Grid gap='24px' noOfCol={{ base: 1, md: 3 }}>
           <GridItem noOfColSpan={1}>
@@ -231,8 +247,8 @@ export function ProjectsPage() {
               <div className='flex grow flex-col justify-center bg-surface p-6'>
                 <H3 weight='bold'>{numberFormattingFunction(TOTAL_POSTS)}</H3>
                 <StatCardDescription>
-                  <strong>Social media posts analysed</strong> across five countries, coming from
-                  close to 80,000 unique authors.
+                  <strong>Social media posts analysed</strong>, from nearly{' '}
+                  <strong>80,000 unique users</strong>, across five countries.
                 </StatCardDescription>
               </div>
               <div className='flex grow flex-col justify-center bg-surface p-6'>
@@ -240,15 +256,14 @@ export function ProjectsPage() {
                   {numberFormattingFunction((TOTAL_HATE_POST * 100) / TOTAL_POSTS, undefined, 1)}%
                 </H3>
                 <StatCardDescription>
-                  <strong>Contained some level of violence</strong> as identified with AI models
-                  prompted by UNDP.
+                  <strong>Flagged as violent</strong>, as identified by UNDP-coded AI.
                 </StatCardDescription>
               </div>
               <div className='flex grow flex-col justify-center bg-surface p-6'>
                 <H3 weight='bold'>{numberFormattingFunction(TOTAL_POSTS_TARGETING_WEHRD)}</H3>
                 <StatCardDescription>
                   <strong>Incidents of violence against women</strong> environment defenders, vetted
-                  and reported by trained monitors.
+                  and reported by trained human monitors.
                 </StatCardDescription>
               </div>
             </div>
@@ -324,7 +339,7 @@ export function ProjectsPage() {
                 </P>
                 <P size='sm' marginBottom='none' className='text-content-secondary'>
                   {TFGBVTab === 'human_validated'
-                    ? 'Manual verification uses a standardised method for sub-sampling content, so the most relevant cases can be identified and studied qualitatively. It builds on the EU Foreign Information Manipulation and Interference methodology, expanded for this project. Vetted cases are also used to retrain the AI models.'
+                    ? 'Manual verification uses a standardised method for sub-sampling content, so the most relevant cases can be identified and studied qualitatively. It builds on the EU Foreign Information Manipulation and Interference methodology, expanded specifically for this project. Human-vetted cases are also used to retrain the AI models.'
                     : 'AI assisted detection uses machine-learning models to screen posts in real time, prioritising posts that are more likely to contain harmful content for human analysts. The system combines keyword-based identification with contextual understanding, allowing it to detect both explicit and coded language.'}
                 </P>
               </div>
@@ -335,7 +350,8 @@ export function ProjectsPage() {
       <Section id='key-findings'>
         <H5>Key findings</H5>
         <H3 marginBottom='none' className='content-block'>
-          TFGBV against women environment defenders intensifies at moments of high public visibility
+          TFGBV against women environmental defenders intensifies at moments of high public
+          visibility.
         </H3>
         <Spacer size='2xl' />
         <Accordion type='single' variant='secondary' collapsible defaultValue='item-1'>
@@ -348,14 +364,14 @@ export function ProjectsPage() {
                 <GridItem noOfColSpan={1}>
                   <div className='flex flex-col'>
                     <H4 weight='bold' marginBottom='none'>
-                      TFGBV is used to push women environment defenders into self-censorship and to
-                      discredit their work
+                      TFGBV is used to push women environmental defenders into self-censorship and
+                      to discredit their work.
                     </H4>
                     <Spacer size='2xl' />
                     <P marginBottom='none'>
                       Attacks rise when defenders are most visible, such as during a policy debate
-                      or when they speak in public. The aim is to make them step back, or to
-                      undermine their advocacy with stereotypes.
+                      or when they speak in public, undermining their advocacy with disinformation
+                      or stereotypes.
                     </P>
                     <Spacer size='2xl' />
                     <Separator color='surface-md' />
@@ -429,7 +445,7 @@ export function ProjectsPage() {
                   <div className='flex flex-col'>
                     <H4 weight='bold' marginBottom='none'>
                       TFGBV is enhanced through coordinated strategies of inorganic content
-                      production, distribution, and engagement
+                      production, distribution, and engagement.
                     </H4>
                     <Spacer size='2xl' />
                     <P marginBottom='none'>
@@ -498,13 +514,13 @@ export function ProjectsPage() {
                 <GridItem noOfColSpan={1}>
                   <div className='flex flex-col'>
                     <H4 weight='semibold' marginBottom='none'>
-                      TFGBV discredits established women defenders, and also persecutes newer
-                      leaders and activism itself
+                      TFGBV aims to discredit established women defenders, but also persecutes newer
+                      leaders and activism itself.
                     </H4>
                     <Spacer size='2xl' />
                     <P marginBottom='none'>
-                      Attacks also target activism, feminism and environmental justice as ideas.
-                      When advocacy is framed as a place of inherent violence, new activism becomes
+                      Attacks target activism, feminism and environmental justice as ideas. When
+                      advocacy is framed as a place of inherent violence, new activism becomes
                       harder to foster.
                     </P>
                     <Spacer size='2xl' />
@@ -558,16 +574,16 @@ export function ProjectsPage() {
         </Accordion>
         <Spacer size='3xl' />
         <H4 marginBottom='none' className='content-block'>
-          This analysis points to the need to{' '}
-          <strong>prioritise protection for high risk groups</strong> at the intersection of gender,
-          visibility, and activism and overcome TFGBV as barrier to women’s leadership and
-          participation.
+          The data shows that, across contexts and regions, TFGBV is used to silence the voices,
+          discredit the expertise and stop the work of women environmental defenders and other
+          leaders, demanding coordinated cross-sector response.
         </H4>
       </Section>
       <Section id='country-snapshots'>
         <H5>Country snapshots</H5>
         <H3 className='content-block'>
-          TFGBV patterns are consistent across countries, but the intensity varies
+          TFGBV is a consistent threat across countries. National trend analysed shape
+          evidence-based response
         </H3>
         <div className='w-full bg-surface p-6'>
           {isCountryDataError ? (
@@ -728,9 +744,8 @@ export function ProjectsPage() {
           <Spacer size='2xl' />
           <div className='bg-surface p-4'>
             <P marginBottom='none' size='base' className='text-content-secondary'>
-              <strong>Content warning</strong>: this story contains descriptions of gender-based
-              violence, including comments that could be considered sexist and abusive, that some
-              readers may find distressing.
+              <strong>Content warning</strong>: this story contains abusive language that may be
+              distressing to some readers. Note the toggle below can hide or unhide sample posts.
             </P>
           </div>
           <Spacer size='2xl' />

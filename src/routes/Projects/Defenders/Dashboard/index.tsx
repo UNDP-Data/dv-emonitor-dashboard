@@ -64,12 +64,14 @@ export function Dashboard({ countryList }: { countryList: { value: string; label
       </div>
       <Spacer size='xl' />
       <div className='flex gap-8'>
+        {/*
         <P size='base'>
           <strong>Data collection period:</strong>
         </P>
         <P size='base'>
           <strong>Human vetting performed by:</strong>
         </P>
+        */}
         <P size='base'>
           <A target='_blank' href='/Methodology.pdf' className='font-bold'>
             About the methodology
