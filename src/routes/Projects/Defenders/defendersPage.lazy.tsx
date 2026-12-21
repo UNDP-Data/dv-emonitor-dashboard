@@ -40,9 +40,9 @@ import { A, H1, H2, H3, H4, H5, H6, P } from '@undp/design-system-react/Typograp
 import { VizCarousel } from '@undp/design-system-react/VizCarousel';
 import { lazy, Suspense, useState } from 'react';
 import MetricHighlights from '@/components/MetricHighlights';
-import ResourceCardEl from '@/components/ResourceCardEl';
+import ResourceSection from '@/components/ResourceSection';
 import { Section } from '@/components/Section';
-import { DEFENDER_COUNTRIES, DEFENDER_RESOURCES } from '@/constants';
+import { DEFENDER_COUNTRIES } from '@/constants';
 import type { DefenderCountriesDataRow } from '@/types';
 
 function useCountryData() {
@@ -62,9 +62,9 @@ function useTargetAffiliationData() {
   });
 }
 
-const TOTAL_POSTS = 255586;
-const TOTAL_HATE_POST = 75809;
-const TOTAL_POSTS_TARGETING_WEHRD = 16804;
+const totalPosts = 255586;
+const totalHatePosts = 75809;
+const totalPostsTargetingWEHRD = 16804;
 
 const ATTACK_TWEETS = [
   {
@@ -96,11 +96,81 @@ const ATTACK_TWEETS = [
   },
 ];
 
-const DropdownSelect = lazy(() =>
-  import('@undp/design-system-react/DropdownSelect').then((m) => ({ default: m.DropdownSelect })),
-);
-
 const Dashboard = lazy(() => import('./Dashboard').then((m) => ({ default: m.Dashboard })));
+
+const defendersProjects = [
+  {
+    header: 'Global',
+    title: 'Women Human Rights Defenders powering climate justice',
+    url: 'https://www.undp.org/stories/women-human-rights-defenders-powering-climate-justice',
+  },
+  {
+    header: 'Global',
+    title: 'TFGBV and Democratic Governance',
+    url: 'https://www.undp.org/publications/technology-facilitated-gender-based-violence-tfgbv-and-democratic-governance-agenda-action',
+  },
+  {
+    header: 'Philippines',
+    title:
+      "Policy Brief and Recommendations: Strengthening Women's Civil Society and WEHRDs' Political Participation and Influence for a Just, Green Future",
+    url: 'https://www.observatory.ph/2026/01/20/klima-center-launches-strengthening-womens-civil-society-and-women-environmental-human-rights-defenders-political-participation-and-influence-for-a-just-green-future-philippines-with-undp-ph/',
+  },
+  {
+    header: 'Philippines',
+    title: 'e-Monitor+ TFGBV Info Feature',
+    url: 'https://www.instagram.com/p/DV8L9FGgZYY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA%3D%3D',
+  },
+  {
+    header: 'Philippines',
+    title: 'WEHRDs in the Philippines: Mechanisms and Gaps',
+    url: 'https://www.observatory.ph/2026/01/20/the-philippine-context-women-environmental-human-rights-defenders-in-the-philippines-mechanisms-and-gaps-wehrds/',
+  },
+  {
+    header: 'Uganda',
+    title: 'Climate Justice Toolkit',
+    url: 'https://undp-my.sharepoint.com/:b:/g/personal/harriet_karusigarira_undp_org/IQCkwVOr_lABS6_zNZetT1VQAREm0bzyrxTG6Vj3pGZ8BBQ',
+  },
+  {
+    header: 'Kenya',
+    title:
+      'Assessment Of The Legal, Policy And Social Impact Of Climate Change Laws On Women Defenders Assessment',
+    url: 'https://www.whrdhub.org/files/publications/documents/1787905153205-Research_Report_of_the_Legal__3_.pdf',
+  },
+  {
+    header: 'Kenya',
+    title:
+      'Strengthening Women’s Civil Society Environmental Influence for a Just, Green Future. | United Nations Development Programme ',
+    url: 'https://www.undp.org/kenya/news/strengthening-womens-civil-society-environmental-influence-just-green-future',
+  },
+  {
+    header: 'Indonesia',
+    title:
+      'Ministry of Human Rights and UNDP Convene Strategic Public Consultations to Fortify Protection for Women and Environmental Human Rights Defenders in Indonesia',
+    url: 'https://www.undp.org/indonesia/press-releases/ministry-human-rights-and-undp-convene-strategic-public-consultations-fortify-protection-women-and-environmental-human',
+  },
+  {
+    header: 'Indonesia',
+    title:
+      'Komnas Perempuan and UNDP Conclude National Consultation to Strengthen Protection Policies for Women Environmental Human Rights Defenders in Indonesia',
+    url: 'https://www.undp.org/indonesia/press-releases/komnas-perempuan-and-undp-conclude-national-consultation-strengthen-protection-policies-women-environmental-human-rights',
+  },
+  {
+    header: 'Indonesia',
+    title:
+      'UNDP Launches New Initiative to Protect and Empower Women Environmental Defenders in Indonesia',
+    url: 'https://www.undp.org/indonesia/press-releases/undp-launches-new-initiative-protect-and-empower-women-environmental-defenders-indonesia',
+  },
+  {
+    header: 'Iraq',
+    title: 'Join us - Be an example of turning challenge into opportunity',
+    url: 'https://www.undp.org/iraq/blog/join-us-be-example-turning-challenge-opportunity',
+  },
+  {
+    header: 'Iraq',
+    title: 'From Analysis to Impact: Turning Environmental Challenges into Action',
+    url: 'https://www.undp.org/iraq/blog/analysis-impact-turning-environmental-challenges-action',
+  },
+];
 
 export function ProjectsPage() {
   const {
@@ -116,9 +186,6 @@ export function ProjectsPage() {
   const [TFGBVTab, setTFGBVTab] = useState<'human_validated' | 'ai_assisted'>('human_validated');
   const [showContent, setShowContent] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-  const [resourceCardCountryFilter, setResourceCardCountryFilter] = useState<
-    undefined | { value: string; label: string }
-  >(undefined);
   return (
     <div className='w-full antialiased'>
       <PageHeader
@@ -245,7 +312,7 @@ export function ProjectsPage() {
           <GridItem noOfColSpan={1}>
             <div className='flex h-full flex-col gap-4'>
               <div className='flex grow flex-col justify-center bg-surface p-6'>
-                <H3 weight='bold'>{numberFormattingFunction(TOTAL_POSTS)}</H3>
+                <H3 weight='bold'>{numberFormattingFunction(totalPosts)}</H3>
                 <StatCardDescription>
                   <strong>Social media posts analysed</strong>, from nearly{' '}
                   <strong>80,000 unique users</strong>, across five countries.
@@ -253,14 +320,14 @@ export function ProjectsPage() {
               </div>
               <div className='flex grow flex-col justify-center bg-surface p-6'>
                 <H3 weight='bold'>
-                  {numberFormattingFunction((TOTAL_HATE_POST * 100) / TOTAL_POSTS, undefined, 1)}%
+                  {numberFormattingFunction((totalHatePosts * 100) / totalPosts, undefined, 1)}%
                 </H3>
                 <StatCardDescription>
                   <strong>Flagged as violent</strong>, as identified by UNDP-coded AI.
                 </StatCardDescription>
               </div>
               <div className='flex grow flex-col justify-center bg-surface p-6'>
-                <H3 weight='bold'>{numberFormattingFunction(TOTAL_POSTS_TARGETING_WEHRD)}</H3>
+                <H3 weight='bold'>{numberFormattingFunction(totalPostsTargetingWEHRD)}</H3>
                 <StatCardDescription>
                   <strong>Incidents of violence against women</strong> environment defenders, vetted
                   and reported by trained human monitors.
@@ -687,47 +754,7 @@ export function ProjectsPage() {
         <H5>From Evidence to Accountability</H5>
         <H3>Data is most powerful when used for action</H3>
         <Spacer className='3xl' />
-        <div className='flex items-center justify-between gap-4'>
-          <div>
-            <P size='sm' marginBottom='2xs'>
-              Filter by country
-            </P>
-            <Suspense fallback={<div className='h-12 w-full animate-pulse bg-surface' />}>
-              <DropdownSelect
-                variant='light'
-                value={resourceCardCountryFilter}
-                onChange={(v) =>
-                  setResourceCardCountryFilter(v as { value: string; label: string })
-                }
-                options={[...new Set(DEFENDER_RESOURCES.map((el) => el.title))].map((el) => ({
-                  value: el,
-                  label: el,
-                }))}
-                isSearchable={false}
-                isClearable
-                className='min-w-60'
-              />
-            </Suspense>
-          </div>
-          <P size='sm' className='hidden text-content-secondary md:block' marginBottom='none'>
-            {
-              DEFENDER_RESOURCES.filter(
-                (el) => !resourceCardCountryFilter || el.title === resourceCardCountryFilter?.value,
-              ).length
-            }{' '}
-            resource(s)
-          </P>
-        </div>
-        <Spacer size='3xl' />
-        <Grid noOfCol={{ base: 1, sm: 2, md: 3 }}>
-          {DEFENDER_RESOURCES.filter(
-            (el) => !resourceCardCountryFilter || el.title === resourceCardCountryFilter?.value,
-          ).map((card) => (
-            <GridItem key={`${card.title}_${card.text}`}>
-              <ResourceCardEl url={card.url} title={card.title} text={card.text} />
-            </GridItem>
-          ))}
-        </Grid>
+        <ResourceSection resources={defendersProjects} />
       </Section>
       <Modal
         onClose={() => {
