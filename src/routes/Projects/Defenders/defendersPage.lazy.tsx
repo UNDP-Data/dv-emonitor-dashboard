@@ -36,7 +36,7 @@ import { Spacer } from '@undp/design-system-react/Spacer';
 import { Spinner } from '@undp/design-system-react/Spinner';
 import { StatCardDescription } from '@undp/design-system-react/StatCard';
 import { Switch } from '@undp/design-system-react/Switch';
-import { A, H1, H2, H3, H4, H5, H6, P } from '@undp/design-system-react/Typography';
+import { H1, H2, H3, H4, H5, H6, P } from '@undp/design-system-react/Typography';
 import { VizCarousel } from '@undp/design-system-react/VizCarousel';
 import { lazy, Suspense, useState } from 'react';
 import MetricHighlights from '@/components/MetricHighlights';
@@ -233,7 +233,7 @@ export function ProjectsPage() {
               Technology-facilitated gender-based violence (TFGBV) is a governance and human rights
               issue requiring coordinated national and global responses. Across the five project
               countries — Indonesia, Iraq, Kenya, the Philippines and Uganda — UNDP’s eMonitor+
-              reveals that TFGBV is systemic, targeted andprevalent . This page shows how UNDP
+              reveals that TFGBV is systemic, targeted and prevalent . This page shows how UNDP
               transforms data into evidence for protection, accountability and policy reform.
               <br />
               <br />
@@ -453,15 +453,16 @@ export function ProjectsPage() {
                           value: '92%',
                           description: (
                             <>
-                              of environmental defenders experience online abuse (
-                              <A
-                                href='https://globalwitness.org/en/campaigns/digital-threats/toxic-platforms-broken-planet/'
-                                target='_blank'
-                                rel='noopener'
-                              >
-                                Global Witness
-                              </A>
-                              )
+                              of environmental defenders experience online abuse
+                              <div className='mt-1 w-fit rounded-full bg-surface-hard px-3 py-0.5 italic hover:font-bold'>
+                                <a
+                                  href='https://globalwitness.org/en/campaigns/digital-threats/toxic-platforms-broken-planet/'
+                                  target='_blank'
+                                  rel='noopener'
+                                >
+                                  Data from Global Witness
+                                </a>
+                              </div>
                             </>
                           ),
                         },
@@ -752,7 +753,11 @@ export function ProjectsPage() {
       </Section>
       <Section id='resources'>
         <H5>From Evidence to Accountability</H5>
-        <H3>Data is most powerful when used for action</H3>
+        <H3 className='content-block'>Data is most powerful when used for action.</H3>
+        <P className='content-block'>
+          Explore the resources, tools and ongoing efforts of the countries involved in this
+          initiative.
+        </P>
         <Spacer className='3xl' />
         <ResourceSection resources={defendersProjects} />
       </Section>
