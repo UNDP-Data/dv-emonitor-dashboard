@@ -169,7 +169,7 @@ function App() {
           <H2 marginBottom='none'>Key stats</H2>
           <Grid gap='24px' noOfCol={{ base: 1, sm: 2, md: 4 }}>
             <GridItem noOfColSpan={{ base: 1, sm: 2 }}>
-              <StatCard hoverColor='yellow' className='h-full'>
+              <StatCard hoverColor='yellow' size='full' className='h-full'>
                 <StatCardValue>18 million+</StatCardValue>
                 <StatCardTitle>digital posts</StatCardTitle>
                 <StatCardDescription>
@@ -179,7 +179,7 @@ function App() {
               </StatCard>
             </GridItem>
             <GridItem noOfColSpan={1}>
-              <StatCard hoverColor='yellow' className='h-full'>
+              <StatCard hoverColor='yellow' size='full' className='h-full'>
                 <StatCardValue>140+</StatCardValue>
                 <StatCardTitle>partner institutes</StatCardTitle>
                 <StatCardDescription>
@@ -189,7 +189,7 @@ function App() {
               </StatCard>
             </GridItem>
             <GridItem noOfColSpan={1}>
-              <StatCard hoverColor='yellow' className='h-full'>
+              <StatCard hoverColor='yellow' size='full' className='h-full'>
                 <StatCardValue>3 000+</StatCardValue>
                 <StatCardTitle>public officers, journalists, and other stakeholders</StatCardTitle>
                 <StatCardDescription>
@@ -198,7 +198,7 @@ function App() {
               </StatCard>
             </GridItem>
             <GridItem noOfColSpan={1}>
-              <StatCard hoverColor='yellow' className='h-full'>
+              <StatCard hoverColor='yellow' size='full' className='h-full'>
                 <StatCardValue>800K+</StatCardValue>
                 <StatCardTitle>registered voters</StatCardTitle>
                 <StatCardDescription>
@@ -215,7 +215,7 @@ function App() {
               </StatCard>
             </GridItem>
             <GridItem noOfColSpan={{ base: 1, sm: 2 }}>
-              <StatCard hoverColor='yellow'>
+              <StatCard hoverColor='yellow' size='full' className='h-full'>
                 <StatCardValue>35</StatCardValue>
                 <StatCardTitle>countries</StatCardTitle>
                 <StatCardDescription>
